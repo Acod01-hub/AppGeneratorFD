@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background-color: #0b0e14;
+  color: #e8eaf0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3142 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3142;
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid #6c5ce7;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* "Patched" treatment for any node the runtime had to recover from --
+   visible stitching instead of a silent failure. */
+.runtime-patch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(232, 163, 61, 0.14) 0px,
+    rgba(232, 163, 61, 0.14) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border: 1px dashed rgba(232, 163, 61, 0.55);
+}
+
+.runtime-error {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(229, 72, 77, 0.14) 0px,
+    rgba(229, 72, 77, 0.14) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border: 1px dashed rgba(229, 72, 77, 0.55);
+}
+
+/* Inspector seam: reveals a node's type + config path on hover when
+   inspector mode is enabled, without taking up layout space normally. */
+.runtime-node {
+  position: relative;
+}
+.runtime-node[data-inspect="on"]:hover {
+  outline: 1px dashed rgba(108, 92, 231, 0.6);
+  outline-offset: 2px;
+}
+.runtime-node[data-inspect="on"]:hover > .runtime-node-tag {
+  opacity: 1;
+}
+.runtime-node-tag {
+  position: absolute;
+  top: -9px;
+  left: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 1px 5px;
+  background: #6c5ce7;
+  color: white;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  white-space: nowrap;
+  transition: opacity 120ms ease;
+}
